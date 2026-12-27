@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#100e0e">
+  <title>Sales Rep Rush</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./menu.webp" as="image" media="(orientation:landscape)">
+  <link rel="preload" href="./portrait.webp" as="image" media="(orientation:portrait)">
+  <script type="module" crossorigin src="./assets/index-B8eiqoRU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BZSL63OW.css">
+</head>
+<body data-screen="menu">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-2 8-6 8S6 13 6 8zM6 5H2c0 5 1 7 5 7m11-7h4c0 5-1 7-5 7m-5 4v5m-5 0h10"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="8.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="8.5" cy="18" r="2.3"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="headlight" viewBox="0 0 32 22"><path d="M14 2q-3 9 0 18c11 0 16-3 16-9S25 2 14 2ZM1 3h8M1 8h7M1 13h7M1 18h8"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="turnSignal" viewBox="0 0 32 22"><path d="M2 11 14 2v5h15v8H14v5Z" fill="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="left" viewBox="0 0 32 32"><path stroke-width="3.6" d="M21 5 10 16l11 11"/></symbol>
+    <symbol id="right" viewBox="0 0 32 32"><path stroke-width="3.6" d="m11 5 11 11-11 11"/></symbol>
+    <symbol id="pedal" viewBox="0 0 32 24"><rect x="4" y="3" width="24" height="18" rx="4"/><path d="M10 8v8m6-8v8m6-8v8"/></symbol>
+    <symbol id="boost" viewBox="0 0 32 24"><path stroke-width="2.6" d="m6 13 10-8 10 8M6 20l10-8 10 8"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15.4h8"/></symbol>
+  </svg>
+  <canvas id="world" aria-label="Red sports wagon on a European highway"></canvas>
+  <div id="cover"></div>
+  <div id="tools">
+    <button class="icon" id="graphics" aria-label="Graphics and weather" title="Graphics and weather"><svg><use href="#tune"/></svg></button>
+    <button class="icon" id="sound" aria-label="Mute"><svg><use href="#volume"/></svg></button>
+    <button class="icon" id="pauseGame" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+  </div>
+  <main id="menu">
+    <div class="menu-main">
+      <h1 aria-label="Sales Rep Rush"><span>Sales Rep</span><span>Rush<i></i></span></h1>
+      <p class="objective"><svg viewBox="0 0 32 22"><use href="#headlight"/></svg><span>Flash to pass. Score on the left.</span></p>
+      <button class="primary" id="start"><span>Drive now</span><svg><use href="#go"/></svg></button>
+      <div class="subnav">
+        <button id="rules" aria-haspopup="dialog"><svg><use href="#keyboard"/></svg>How to play</button>
+      </div>
+    </div>
+    <footer>
+      <button id="chooseMap" aria-haspopup="dialog">
+        <span class="route" id="menuRoad">A 5</span>
+        <span id="menuDestination">Basel</span>
+        <strong>Pick route</strong><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <b></b><span id="record"><span>Endless run</span></span>
+    </footer>
+  </main>
+
+  <div id="hud">
+    <div class="score">
+      <small>Score</small>
+      <div><strong id="points">0</strong><em id="combo">×1</em></div>
+      <span id="pace"><span id="driveTime"></span><svg aria-label="Personal best"><use href="#cup"/></svg><span id="personalBest"></span></span>
+      <span id="bonus"></span>
+    </div>
+    <div id="navigation">
+      <b id="routeNumber">A 5</b><span id="destination">Basel</span><small id="distance">92 km</small><i id="progress"></i>
+      <div id="radarHud" hidden>
+        <svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M4 7h5l3-4h8l3 4h5q2 0 2 2v13q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/>
+          <circle cx="16" cy="15" r="5"/><path d="M5 11h3"/>
+        </svg>
+        <span id="radarTitle"></span><strong id="radarValue"></strong><i id="radarBar"></i>
+      </div>
+    </div>
+    <div id="notice"></div>
+    <div id="indicatorInfo"><svg viewBox="0 0 32 22"><use href="#turnSignal"/></svg><span><kbd>Q</kbd> Left signal</span></div>
+    <div id="flashInfo"><svg viewBox="0 0 32 22"><use href="#headlight"/></svg><span><kbd>Space</kbd> Flash</span></div>
+    <div id="dial"><svg viewBox="0 0 240 240" id="arc"></svg><strong id="speed">204</strong><small>km/h</small></div>
+    <div id="touch">
+      <button data-key="1" aria-label="Left"><svg><use href="#left"/></svg></button>
+      <button data-key="2" aria-label="Right"><svg><use href="#right"/></svg></button>
+      <button data-key="8"><svg><use href="#pedal"/></svg>Brake</button>
+      <button data-key="4"><svg><use href="#boost"/></svg>Gas</button>
+      <button data-key="16" aria-label="Flash"><svg viewBox="0 0 32 22"><use href="#headlight"/></svg>Flash</button>
+      <button data-key="32" aria-label="Left signal" aria-pressed="false"><svg viewBox="0 0 32 22"><use href="#turnSignal"/></svg>Signal</button>
+    </div>
+  </div>
+  <div id="impact"></div>
+  <div id="overlay" hidden>
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <button id="dismiss" class="icon" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <h2 id="heading"></h2>
+      <div id="maps" hidden>
+        <p id="mapHint"></p>
+        <div class="citySearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="findCity" placeholder="Search routes" aria-label="Search cities and scenery" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <small id="cityCount" aria-live="polite"></small>
+        </div>
+        <div class="mapToolbar">
+          <div id="mapFilters" role="group" aria-label="Terrain">
+            <button data-terrain="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All</button>
+            <button data-terrain="alps" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 8-16 8 16H2Zm12-9 2-4 6 13h-4M7 10l3 2 3-2"/></svg>Alps</button>
+            <button data-terrain="coast port river" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14q2.5 3 5 0t5 0 5 0 5 0M2 19q2.5 3 5 0t5 0 5 0 5 0M7 10a5 5 0 0 1 10 0M2 10h20"/></svg>Water</button>
+            <button data-terrain="city" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V10h5m0 11V4h7v17m0-12h5v12M12 8h1m-1 4h1m-1 4h1"/></svg>City</button>
+            <button data-terrain="forest plain vine south" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-4H2l4-6H4l5-8 5 8h-2l4 6H9m8-11 4 6h-2l3 5h-3v4"/></svg>Rural</button>
+          </div>
+          <div class="mapMedia">
+            <div id="mapView" role="group" aria-label="Preview">
+              <button data-view="city" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10"/></svg>City view</button>
+              <button data-view="road" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-5 18M16 3l5 18M12 3v3m0 4v3m0 4v4"/></svg>Road view</button>
+            </div>
+          </div>
+        </div>
+        <div id="stageList" role="group" aria-label="Stages"></div>
+        <div id="noCity" hidden>
+          <p>No routes match.</p>
+          <button id="resetMaps">Show all routes</button>
+        </div>
+      </div>
+      <div id="help" hidden>
+        <p>The client is waiting. You told them you were five minutes away. You’re still in another country.</p>
+        <p><b>Take the left lane.</b> At 180 km/h or more, every moment there earns points. Stay below 180 for two seconds and you lose 600 points a second in any lane. One collision ends the run.</p>
+        <p><b>Make room.</b> Flash when the headlight icon turns blue. Only the next driver in your lane reacts. Watch their turn signal and brake if they have no room. A clean pass on the left after a flash builds your multiplier up to ×8.</p>
+        <p><b>Beat the camera.</b> Pass it in the left lane at 180 km/h or faster to earn your speed × 10. Flash once in the last 60 m to double that bonus.</p>
+        <details id="rankGuide">
+          <summary>All sales ranks</summary>
+          <ol id="rankList"></ol>
+        </details>
+        <div class="keys touch-help">
+          <div><span>Change lanes</span><b>Swipe or arrows</b></div>
+          <div><span>Gas / Brake</span><b>Hold button</b></div>
+          <div><span>Flash</span><b>Tap the road</b></div>
+          <div><span>Left signal</span><b>Amber arrow</b></div>
+          <div><span>Pause</span><b>Top right</b></div>
+        </div>
+        <div class="keys keyboard-help">
+          <div><span>Change lanes</span><b>← → &nbsp; / &nbsp; A D</b></div>
+          <div><span>Gas / Brake</span><b>↑ ↓ &nbsp; / &nbsp; W S</b></div>
+          <div><span>Flash</span><b>Space</b></div>
+          <div><span>Left signal</span><b>Q</b></div>
+          <div><span>Pause</span><b>Esc</b></div>
+        </div>
+        <p>Hold the left lane with your signal on for 1.4 seconds within range to ask the car ahead to move. Changing lanes cancels the signal.</p>
+        <p>Your company car accelerates automatically to <b>500 km/h</b>. Hold the accelerator to reach <b>550 km/h</b>. Traffic builds after ten seconds. Stay on the road to earn a promotion.</p>
+        <p>Use Pick route to change your first destination. Your trip continues through all 44 stages. The road signs use compressed map distances. Your results show the actual distance driven in the simulation.</p>
+        <p>Speed cameras trigger a red flash. Enable reduced motion on your device for a gentler effect.</p>
+      </div>
+      <div id="quality" hidden>
+        <button data-quality="auto"><b>Auto</b><span>Adjust resolution as you drive.</span></button>
+        <button data-quality="ultra"><b>Ultra</b><span>Maximum detail and 4× anti-aliasing. Uses more power.</span></button>
+        <button data-quality="eco"><b>Battery saver</b><span>Fewer effects for longer play.</span></button>
+        <fieldset id="weather"><legend>Weather</legend>
+          <button data-weather="auto">Dynamic</button>
+          <button data-weather="clear">Sun</button>
+          <button data-weather="rain">Rain</button>
+          <button data-weather="snow">Snow</button>
+        </fieldset>
+      </div>
+      <div id="stats" hidden>
+        <div id="runSummary">
+          <div class="run-values">
+            <div><small id="scoreLabel">Score</small><strong id="result"></strong></div>
+            <div><small>Time</small><strong id="driveDuration"></strong></div>
+          </div>
+          <div id="numbers"></div>
+          <div id="radarSlip" hidden>
+            <div class="radar-photo"><img src="./blitzer.webp" width="100" height="62" loading="lazy" alt="Speed camera photo"><b id="radarSpeed"></b></div>
+            <div><strong id="radarTotal"></strong><span id="radarJoke"></span></div>
+          </div>
+        </div>
+        <div id="promotion">
+          <svg class="badge" viewBox="0 0 52 60" aria-hidden="true">
+            <path fill="currentColor" d="M1 3 26 0l25 3v32Q49 48 26 60 3 48 1 35Z"/>
+            <path class="shield" fill="#101217" d="M4 6 26 3l22 3v28q-2 12-22 22Q6 46 4 34Z"/>
+            <path class="star" fill="currentColor" d="m26 8 3.1 6.1 6.8 1-4.9 4.8 1.1 6.8-6.1-3.2-6.1 3.2 1.1-6.8-4.9-4.8 6.8-1Z"/>
+            <path class="crown" fill="currentColor" d="M11 12 20 18 26 9 32 18 41 12 37 26H15Z"/>
+            <path class="stripe top" d="m12 35 14-6 14 6"/>
+            <path class="stripe" d="m14 42 12-5 12 5"/>
+          </svg>
+          <div class="rank-copy">
+            <small>Sales rank <b id="rankIndex"></b></small>
+            <strong id="rankName"></strong>
+            <div class="rank-track"><i id="rankProgress"></i></div>
+            <span id="rankNext"></span>
+          </div>
+        </div>
+        <div id="verdict" hidden><div><small>From the sales desk</small><div id="driverRemark"></div></div></div>
+      </div>
+      <p id="error" hidden></p>
+      <button class="primary" id="confirm"><span>Continue</span><svg><use href="#go"/></svg></button>
+      <button id="home">Main menu</button>
+    </section>
+  </div>
+</body>
+</html>
